@@ -1,0 +1,64 @@
+service: portfolio
+image: sharkby7e/portfolio
+
+servers:
+  web:
+    - 62.238.111.24
+
+proxy:
+  ssl: true
+  hosts:
+    - sidquinsaat.com
+    - www.sidquinsaat.com
+  app_port: 3000
+
+registry:
+  server: ghcr.io
+  username: sharkby7e
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  secret:
+    - RAILS_MASTER_KEY
+    - PORTFOLIO_DATABASE_PASSWORD
+  clear:
+    SOLID_QUEUE_IN_PUMA: true
+    # Postgres accessory owned by knights_tour, on Kamal's internal network.
+    DB_HOST: knights_tour-postgres
+
+# Aliases are triggered with "bin/kamal <alias>". You can overwrite arguments on invocation:
+# "bin/kamal logs -r job" will tail logs from the first server in the job section.
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole --include-password"
+
+# Use a persistent storage volume for sqlite database files and local Active Storage files.
+# Recommended to change this to a mounted volume path that is backed up off server.
+volumes:
+  - "portfolio_storage:/rails/storage"
+
+# Bridge fingerprinted assets, like JS and CSS, between versions to avoid
+# hitting 404 on in-flight requests. Combines all files from new and old
+# version inside the asset_path.
+asset_path: /rails/public/assets
+
+# Configure the image builder.
+builder:
+  arch: amd64
+
+  # # Build image via remote server (useful for faster amd64 builds on arm64 computers)
+  # remote: ssh://docker@docker-builder-server
+  #
+  # # Pass arguments and secrets to the Docker build process
+  # args:
+  #   RUBY_VERSION: ruby-4.0.6
+  # secrets:
+  #   - GITHUB_TOKEN
+  #   - RAILS_MASTER_KEY
+
+# Use a different ssh user than root
+# ssh:
+#   user: app
