@@ -6,6 +6,7 @@ RSpec.describe "coming soon page", type: :request do
 
     expect(response).to be_successful
     expect(response.body).to include("Coming soon")
-    expect(response.body).to include("https://knight.sidquinsaat.com", "https://pillard.sidquinsaat.com")
+    expect(response.body).to include("https://knight.sidquinsaat.com")
+    expect(response.body).not_to include("pillard")
   end
 end
