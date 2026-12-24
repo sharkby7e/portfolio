@@ -5,7 +5,7 @@ Portfolio and blog for `sidquinsaat.com`, styled like Knight's Tour (`~/lab/knig
 # Progress
 
 - [x] 0. Coming soon page on the apex, with old game links redirected
-- [ ] 1. Layout and home page
+- [x] 1. Layout and home page
 - [ ] 2. Blog: posts and tags, public pages, Atom feed
 - [ ] 3. Login and rich text editor for writing posts
 - [x] 4. Redirect old game links to `knight.`
@@ -17,7 +17,7 @@ Portfolio and blog for `sidquinsaat.com`, styled like Knight's Tour (`~/lab/knig
 Live placeholder until step 1 replaces it; also covers step 4.
 
 ## Step 1 — Layout and home page
-Intro, projects (Knight's Tour; Pillard is not linked), contact links.
+Intro, projects (Knight's Tour, Pillard), contact and resume links, link preview.
 
 ## Step 2 — Blog
 Postgres-backed posts with drafts and tags; list, post and tag pages.

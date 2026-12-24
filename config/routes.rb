@@ -6,5 +6,7 @@ Rails.application.routes.draw do
     constraints: { section: /tours|stats/ },
     to: redirect { |_params, request| "https://knight.sidquinsaat.com#{request.fullpath}" }
 
-  root "pages#coming_soon"
+  get "resume" => "pages#resume"
+
+  root "pages#home"
 end

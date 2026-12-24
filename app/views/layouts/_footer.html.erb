@@ -1,0 +1,8 @@
+<% link_classes = "text-zinc-300 hover:text-accent transition-colors duration-200" %>
+<nav class="w-full pt-5 border-t border-zinc-600/60 flex justify-start gap-6 text-sm">
+  <%= link_to "Email", "mailto:sgquin@gmail.com", class: link_classes %>
+  <%= link_to "GitHub", "https://github.com/sharkby7e", class: link_classes %>
+  <%= link_to "LinkedIn", "https://www.linkedin.com/in/sid-quinsaat", class: link_classes %>
+  <%= link_to "Resume", resume_path, class: link_classes, data: { turbo: false } %>
+</nav>
+<p class="mt-3 font-mono text-sm text-accent" aria-hidden="true"><%= "(>^.^<)" %></p>

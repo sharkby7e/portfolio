@@ -7,3 +7,16 @@
   font-display: swap;
   src: url("poppins-700.woff2") format("woff2");
 }
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("poppins-600.woff2") format("woff2");
+}
+
+@theme {
+  --color-accent: #81b64c;
+  --font-title: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}

@@ -1,7 +1,24 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Sid Quinsaat" %></title>
+    <% page_title = content_for(:title) || "Sid Quinsaat" %>
+    <% page_description = content_for(:description) || "I build web apps and write about them." %>
+    <% page_image = "#{request.base_url}/icon.png" %>
+
+    <title><%= page_title %></title>
+    <meta name="description" content="<%= page_description %>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
+    <meta property="og:image" content="<%= page_image %>">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <link rel="canonical" href="<%= request.original_url %>">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="<%= page_title %>">
+    <meta name="twitter:description" content="<%= page_description %>">
+    <meta name="twitter:image" content="<%= page_image %>">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Sid Quinsaat">
@@ -23,9 +40,15 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-zinc-800 min-h-screen flex items-center justify-center p-4">
-    <main>
+  <body class="bg-zinc-800 min-h-dvh flex flex-col">
+    <header class="w-full px-5 pt-5 lg:px-8 lg:pt-8">
+      <%= render "layouts/titlebar" %>
+    </header>
+    <main class="w-full flex justify-center px-4 py-8">
       <%= yield %>
     </main>
+    <footer class="mt-auto w-full px-5 pb-5 lg:px-8 lg:pb-8">
+      <%= render "layouts/footer" %>
+    </footer>
   </body>
 </html>
